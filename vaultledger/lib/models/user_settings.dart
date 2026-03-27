@@ -5,8 +5,8 @@ class UserSettings {
   final String lastOpenedDate;
 
   UserSettings({
-    this.locale = 'en',
-    this.currencySymbol = '\$',
+    this.locale = 'zh',
+    this.currencySymbol = '\u00a5',
     this.themeMode = 'dark',
     this.lastOpenedDate = '',
   });

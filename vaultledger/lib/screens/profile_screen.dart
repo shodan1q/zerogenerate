@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../theme/app_theme.dart';
 import '../providers/providers.dart';
-import '../models/user_settings.dart';
 import '../widgets/glass_card.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -163,7 +162,7 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody>
       children: [
         const Icon(Icons.account_circle, size: 80, color: AppColors.gold),
         const SizedBox(height: 12),
-        Text('Settings', style: AppTextStyles.sectionTitle),
+        Text('\u8bbe\u7f6e', style: AppTextStyles.sectionTitle),
       ],
     );
   }
@@ -173,7 +172,7 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Language', style: AppTextStyles.goldLabel),
+          Text('\u8bed\u8a00', style: AppTextStyles.goldLabel),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -213,7 +212,7 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Currency', style: AppTextStyles.goldLabel),
+          Text('\u5e01\u79cd', style: AppTextStyles.goldLabel),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -255,13 +254,13 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Data', style: AppTextStyles.goldLabel),
+          Text('\u6570\u636e', style: AppTextStyles.goldLabel),
           const SizedBox(height: 12),
           GestureDetector(
             onTap: () {
               HapticFeedback.mediumImpact();
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Export coming soon')),
+                const SnackBar(content: Text('\u5bfc\u51fa\u529f\u80fd\u5373\u5c06\u4e0a\u7ebf')),
               );
             },
             child: Container(
@@ -272,7 +271,7 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody>
                 border: Border.all(color: AppColors.glassBorder),
               ),
               child: Center(
-                child: Text('Export Data', style: AppTextStyles.chipLabel),
+                child: Text('\u5bfc\u51fa\u6570\u636e', style: AppTextStyles.chipLabel),
               ),
             ),
           ),

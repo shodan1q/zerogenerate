@@ -4,10 +4,6 @@ import '../screens/dashboard_screen.dart';
 import '../screens/statistics_screen.dart';
 import '../screens/budget_screen.dart';
 import '../screens/profile_screen.dart';
-import 'package:vault_ledger/screens/budget_screen.dart';
-import 'package:vault_ledger/screens/dashboard_screen.dart';
-import 'package:vault_ledger/screens/profile_screen.dart';
-import 'package:vault_ledger/screens/statistics_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>();
@@ -104,7 +100,6 @@ class ScaffoldWithBottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: child,
-      extendBody: true,
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
           border: Border(
@@ -117,19 +112,19 @@ class ScaffoldWithBottomNav extends StatelessWidget {
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.dashboard),
-              label: 'Dashboard',
+              label: '\u9996\u9875',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.bar_chart),
-              label: 'Statistics',
+              label: '\u7edf\u8ba1',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.account_balance_wallet),
-              label: 'Budget',
+              label: '\u9884\u7b97',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.person),
-              label: 'Profile',
+              label: '\u6211\u7684',
             ),
           ],
         ),

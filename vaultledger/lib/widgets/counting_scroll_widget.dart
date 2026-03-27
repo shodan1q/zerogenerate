@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
-import 'package:vault_ledger/theme/app_theme.dart';
+import 'animated_builder.dart';
 
 class CountingScrollWidget extends StatefulWidget {
   final double targetValue;
@@ -102,7 +102,7 @@ class _CountingScrollWidgetState extends State<CountingScrollWidget>
       return Text(char, style: style);
     }
 
-    return AnimatedBuilder(
+    return AnimatedValueBuilder(
       animation: _animations[index],
       builder: (context, child) {
         final value = (_animations[index].value * digit).round();
@@ -119,19 +119,3 @@ class _CountingScrollWidgetState extends State<CountingScrollWidget>
   }
 }
 
-class AnimatedBuilder extends AnimatedWidget {
-  final Widget Function(BuildContext context, Widget? child) builder;
-  final Widget? child;
-
-  const AnimatedBuilder({
-    Key? key,
-    required Animation<double> animation,
-    required this.builder,
-    this.child,
-  }) : super(key: key, listenable: animation);
-
-  @override
-  Widget build(BuildContext context) {
-    return builder(context, child);
-  }
-}

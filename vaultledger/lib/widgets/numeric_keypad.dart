@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:vault_ledger/theme/app_theme.dart';
 
 class NumericKeypad extends StatelessWidget {
   final ValueChanged<String> onDigitPressed;
@@ -128,7 +127,7 @@ class _ConfirmButtonState extends State<_ConfirmButton>
           ),
           alignment: Alignment.center,
           child: const Text(
-            'Confirm',
+            '\u786e\u8ba4',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,

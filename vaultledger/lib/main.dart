@@ -11,11 +11,19 @@ import 'services/database_service.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await AdMobService.initialize();
+  try {
+    await AdMobService.initialize();
+  } catch (_) {
+    // AdMob may fail on simulator or without valid config; continue gracefully.
+  }
   final preferencesService = await PreferencesService.init();
 
   // Ensure database is initialized
-  await DatabaseService().database;
+  try {
+    await DatabaseService().database;
+  } catch (_) {
+    // Database init may fail; screens handle errors via AsyncValue.
+  }
 
   runApp(
     ProviderScope(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'dart:math';
-import 'package:vault_ledger/theme/app_theme.dart';
+import 'animated_builder.dart';
 
 class DonutChart extends StatefulWidget {
   final double incomeTotal;
@@ -101,13 +101,13 @@ class _DonutChartState extends State<DonutChart>
         onTapUp: (details) {
           _handleTap(details.localPosition, context);
         },
-        child: AnimatedBuilder(
+        child: AnimatedValueBuilder(
           animation: _incomeSweep,
           builder: (context, child) {
-            return AnimatedBuilder(
+            return AnimatedValueBuilder(
               animation: _expenseSweep,
               builder: (context, child) {
-                return AnimatedBuilder(
+                return AnimatedValueBuilder(
                   animation: _pulseAnimation,
                   builder: (context, child) {
                     return CustomPaint(
@@ -219,7 +219,7 @@ class _DonutPainter extends CustomPainter {
       // Draw center text hint
       final textPainter = TextPainter(
         text: const TextSpan(
-          text: 'No Data',
+          text: '\u6682\u65e0\u6570\u636e',
           style: TextStyle(
             color: Color(0x66FFFFFF),
             fontSize: 14,
@@ -384,19 +384,3 @@ class _DonutPainter extends CustomPainter {
   }
 }
 
-class AnimatedBuilder extends AnimatedWidget {
-  final Widget Function(BuildContext context, Widget? child) builder;
-  final Widget? child;
-
-  const AnimatedBuilder({
-    Key? key,
-    required Animation<double> animation,
-    required this.builder,
-    this.child,
-  }) : super(key: key, listenable: animation);
-
-  @override
-  Widget build(BuildContext context) {
-    return builder(context, child);
-  }
-}

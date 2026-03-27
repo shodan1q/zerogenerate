@@ -12,14 +12,6 @@ import '../widgets/counting_scroll_widget.dart';
 import '../widgets/donut_chart.dart';
 import '../services/admob_service.dart';
 import 'add_transaction_sheet.dart';
-import 'package:vault_ledger/models/category.dart';
-import 'package:vault_ledger/models/transaction.dart';
-import 'package:vault_ledger/screens/add_transaction_sheet.dart';
-import 'package:vault_ledger/services/admob_service.dart';
-import 'package:vault_ledger/theme/app_theme.dart';
-import 'package:vault_ledger/widgets/counting_scroll_widget.dart';
-import 'package:vault_ledger/widgets/donut_chart.dart';
-import 'package:vault_ledger/widgets/glass_card.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({Key? key}) : super(key: key);
@@ -166,7 +158,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     if (transactions.isEmpty) {
                       return const Center(
                         child: Text(
-                          'No transactions yet',
+                          '\u6682\u65e0\u4ea4\u6613\u8bb0\u5f55',
                           style: AppTextStyles.bodyText,
                         ),
                       );
@@ -242,10 +234,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _openAddTransactionSheet,
-        child: const Icon(Icons.add, size: 28),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: FloatingActionButton(
+          onPressed: _openAddTransactionSheet,
+          child: const Icon(Icons.add, size: 28),
+        ),
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }

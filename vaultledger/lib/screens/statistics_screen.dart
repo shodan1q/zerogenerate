@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -6,9 +5,6 @@ import '../theme/app_theme.dart';
 import '../providers/providers.dart';
 import '../models/category.dart';
 import '../widgets/glass_card.dart';
-import 'package:vault_ledger/models/category.dart';
-import 'package:vault_ledger/theme/app_theme.dart';
-import 'package:vault_ledger/widgets/glass_card.dart';
 
 class StatisticsScreen extends ConsumerStatefulWidget {
   final String? initialTab;
@@ -137,7 +133,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen>
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    'Income',
+                    '\u6536\u5165',
                     style: TextStyle(
                       color: _selectedTab == 'income' ? AppColors.incomeGreen : AppColors.textSecondary,
                       fontWeight: FontWeight.w600,
@@ -157,7 +153,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen>
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    'Expense',
+                    '\u652f\u51fa',
                     style: TextStyle(
                       color: _selectedTab == 'expense' ? AppColors.expenseRed : AppColors.textSecondary,
                       fontWeight: FontWeight.w600,
@@ -238,7 +234,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen>
   Widget _buildPieSection(Map<String, double> breakdown) {
     if (breakdown.isEmpty) {
       return const Center(
-        child: Text('No data for this period', style: AppTextStyles.bodyText),
+        child: Text('\u8be5\u65f6\u6bb5\u6682\u65e0\u6570\u636e', style: AppTextStyles.bodyText),
       );
     }
     final total = breakdown.values.fold<double>(0, (a, b) => a + b);

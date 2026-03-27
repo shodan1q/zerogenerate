@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'dart:math';
-import 'package:vault_ledger/theme/app_theme.dart';
+import 'animated_builder.dart';
 
 class GoldSparkleOverlay {
   static void show(BuildContext context, Offset origin) {
@@ -121,7 +121,7 @@ class _SparkleAnimationState extends State<_SparkleAnimation>
   @override
   Widget build(BuildContext context) {
     return IgnorePointer(
-      child: AnimatedBuilder(
+      child: AnimatedValueBuilder(
         animation: _controller,
         builder: (context, child) {
           return CustomPaint(
@@ -361,19 +361,3 @@ class _SparklePainter extends CustomPainter {
   bool shouldRepaint(_SparklePainter oldDelegate) => oldDelegate.progress != progress;
 }
 
-class AnimatedBuilder extends AnimatedWidget {
-  final Widget Function(BuildContext context, Widget? child) builder;
-  final Widget? child;
-
-  const AnimatedBuilder({
-    Key? key,
-    required Animation<double> animation,
-    required this.builder,
-    this.child,
-  }) : super(key: key, listenable: animation);
-
-  @override
-  Widget build(BuildContext context) {
-    return builder(context, child);
-  }
-}

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -6,10 +7,7 @@ import '../providers/providers.dart';
 import '../models/budget.dart';
 import '../models/category.dart';
 import '../widgets/glass_card.dart';
-import 'package:flutter/material.dart';
-import 'package:vault_ledger/models/category.dart';
-import 'package:vault_ledger/theme/app_theme.dart';
-import 'package:vault_ledger/widgets/glass_card.dart';
+import '../widgets/animated_builder.dart';
 
 class BudgetScreen extends ConsumerStatefulWidget {
   const BudgetScreen({Key? key}) : super(key: key);
@@ -106,14 +104,14 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen>
           borderRadius: BorderRadius.circular(16),
           side: const BorderSide(color: AppColors.glassBorder, width: 1),
         ),
-        title: const Text('Edit Budget', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+        title: const Text('\u7f16\u8f91\u9884\u7b97', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
         content: TextField(
           controller: controller,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           style: const TextStyle(color: Colors.white),
           cursorColor: AppColors.gold,
           decoration: InputDecoration(
-            labelText: 'Limit Amount',
+            labelText: '\u9650\u989d',
             labelStyle: const TextStyle(color: AppColors.textSecondary),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
@@ -128,7 +126,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
+            child: const Text('\u53d6\u6d88', style: TextStyle(color: AppColors.textSecondary)),
           ),
           TextButton(
             onPressed: () {
@@ -140,14 +138,14 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen>
               }
               Navigator.pop(dialogContext);
             },
-            child: const Text('Save', style: TextStyle(color: AppColors.gold)),
+            child: const Text('\u4fdd\u5b58', style: TextStyle(color: AppColors.gold)),
           ),
           TextButton(
             onPressed: () {
               ref.read(budgetProvider.notifier).removeBudget(budget.id, _currentMonthKey);
               Navigator.pop(dialogContext);
             },
-            child: const Text('Delete', style: TextStyle(color: AppColors.expenseRed)),
+            child: const Text('\u5220\u9664', style: TextStyle(color: AppColors.expenseRed)),
           ),
         ],
       ),
@@ -291,7 +289,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen>
             return const SizedBox(
               height: 60,
               child: Center(
-                child: Text('Set budgets to track spending', style: AppTextStyles.bodyText),
+                child: Text('\u8bbe\u7f6e\u9884\u7b97\u4ee5\u8ddf\u8e2a\u652f\u51fa', style: AppTextStyles.bodyText),
               ),
             );
           }
@@ -324,7 +322,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Total Budget',
+                            '\u603b\u9884\u7b97',
                             style: AppTextStyles.bodyText,
                           ),
                           const SizedBox(height: 4),
@@ -379,10 +377,10 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen>
             size: 64,
           ),
           const SizedBox(height: 16),
-          const Text('No budgets set', style: AppTextStyles.bodyText),
+          const Text('\u6682\u65e0\u9884\u7b97', style: AppTextStyles.bodyText),
           const SizedBox(height: 8),
           Text(
-            'Tap + to add a budget',
+            '\u70b9\u51fb + \u6dfb\u52a0\u9884\u7b97',
             style: AppTextStyles.bodyText.copyWith(fontSize: 12),
           ),
         ],
@@ -442,7 +440,7 @@ class _CircularBudgetIndicatorState extends State<_CircularBudgetIndicator>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
+    return AnimatedValueBuilder(
       animation: _animation,
       builder: (context, child) {
         return SizedBox(
@@ -522,7 +520,7 @@ class _AnimatedProgressBarState extends State<_AnimatedProgressBar>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
+    return AnimatedValueBuilder(
       animation: _animation,
       builder: (context, child) {
         return LinearProgressIndicator(
@@ -663,7 +661,7 @@ class _BudgetListItemState extends State<_BudgetListItem>
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              isExceeded ? 'Exceeded' : 'Remaining',
+                              isExceeded ? '\u5df2\u8d85\u652f' : '\u5269\u4f59',
                               style: AppTextStyles.bodyText.copyWith(fontSize: 10),
                             ),
                             const SizedBox(height: 2),
@@ -700,7 +698,7 @@ class _BudgetListItemState extends State<_BudgetListItem>
                           ),
                         ),
                         child: Text(
-                          'Over budget by ${widget.currencySymbol}${(widget.spent - widget.budget.limitAmount).toStringAsFixed(0)}',
+                          '\u8d85\u51fa\u9884\u7b97 ${widget.currencySymbol}${(widget.spent - widget.budget.limitAmount).toStringAsFixed(0)}',
                           style: const TextStyle(
                             color: AppColors.expenseRed,
                             fontSize: 11,
@@ -824,7 +822,7 @@ class _AddBudgetSheetState extends ConsumerState<_AddBudgetSheet>
         .where((c) => !widget.existingCategoryIds.contains(c.id))
         .toList();
 
-    return AnimatedBuilder(
+    return AnimatedValueBuilder(
       animation: _sheetAnimation,
       builder: (context, child) {
         return Container(
@@ -865,7 +863,7 @@ class _AddBudgetSheetState extends ConsumerState<_AddBudgetSheet>
                   ),
                 ),
                 const SizedBox(height: 20),
-                const Text('Add Budget', style: AppTextStyles.sectionTitle),
+                const Text('\u6dfb\u52a0\u9884\u7b97', style: AppTextStyles.sectionTitle),
                 const SizedBox(height: 20),
 
                 // Category selector as grid
@@ -879,7 +877,7 @@ class _AddBudgetSheetState extends ConsumerState<_AddBudgetSheet>
                   style: const TextStyle(color: Colors.white, fontSize: 18),
                   cursorColor: AppColors.gold,
                   decoration: InputDecoration(
-                    labelText: 'Budget Limit',
+                    labelText: '\u9884\u7b97\u9650\u989d',
                     labelStyle: const TextStyle(color: AppColors.textSecondary),
                     prefixText: settings.currencySymbol,
                     prefixStyle: const TextStyle(color: AppColors.gold, fontSize: 18),
@@ -931,7 +929,7 @@ class _AddBudgetSheetState extends ConsumerState<_AddBudgetSheet>
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 16),
         child: Text(
-          'All categories have budgets',
+          '\u6240\u6709\u5206\u7c7b\u5747\u5df2\u8bbe\u7f6e\u9884\u7b97',
           style: AppTextStyles.bodyText,
         ),
       );
@@ -1063,7 +1061,7 @@ class _ConfirmBudgetButtonState extends State<_ConfirmBudgetButton>
           ),
           alignment: Alignment.center,
           child: const Text(
-            'Add Budget',
+            '\u6dfb\u52a0\u9884\u7b97',
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,
@@ -1077,19 +1075,3 @@ class _ConfirmBudgetButtonState extends State<_ConfirmBudgetButton>
   }
 }
 
-class AnimatedBuilder extends AnimatedWidget {
-  final Widget Function(BuildContext context, Widget? child) builder;
-  final Widget? child;
-
-  const AnimatedBuilder({
-    Key? key,
-    required Animation<double> animation,
-    required this.builder,
-    this.child,
-  }) : super(key: key, listenable: animation);
-
-  @override
-  Widget build(BuildContext context) {
-    return builder(context, child);
-  }
-}

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import '../theme/app_theme.dart';
@@ -7,13 +8,7 @@ import '../providers/providers.dart';
 import '../widgets/glass_card.dart';
 import '../widgets/numeric_keypad.dart';
 import '../widgets/gold_sparkle.dart';
-import 'package:flutter/material.dart';
-import 'package:vault_ledger/models/category.dart';
-import 'package:vault_ledger/models/transaction.dart';
-import 'package:vault_ledger/theme/app_theme.dart';
-import 'package:vault_ledger/widgets/glass_card.dart';
-import 'package:vault_ledger/widgets/gold_sparkle.dart';
-import 'package:vault_ledger/widgets/numeric_keypad.dart';
+import '../widgets/animated_builder.dart';
 
 class AddTransactionSheet extends ConsumerStatefulWidget {
   const AddTransactionSheet({Key? key}) : super(key: key);
@@ -136,7 +131,7 @@ class _AddTransactionSheetState extends ConsumerState<AddTransactionSheet>
     final settings = ref.watch(settingsProvider);
     final screenHeight = MediaQuery.of(context).size.height;
 
-    return AnimatedBuilder(
+    return AnimatedValueBuilder(
       animation: _sheetAnimation,
       builder: (context, child) {
         return Container(
@@ -192,7 +187,7 @@ class _AddTransactionSheetState extends ConsumerState<AddTransactionSheet>
                     onChanged: (v) => _note = v,
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
-                      hintText: 'Note (optional)',
+                      hintText: '\u5907\u6ce8\uff08\u53ef\u9009\uff09',
                       hintStyle: TextStyle(color: AppColors.textSecondary),
                       filled: true,
                       fillColor: const Color(0x0DFFFFFF),
@@ -283,7 +278,7 @@ class _AddTransactionSheetState extends ConsumerState<AddTransactionSheet>
         children: [
           Expanded(
             child: _TypeToggleButton(
-              label: 'Income',
+              label: '\u6536\u5165',
               isSelected: _type == TransactionType.income,
               selectedColor: AppColors.incomeGreen,
               onTap: () => setState(() => _type = TransactionType.income),
@@ -291,7 +286,7 @@ class _AddTransactionSheetState extends ConsumerState<AddTransactionSheet>
           ),
           Expanded(
             child: _TypeToggleButton(
-              label: 'Expense',
+              label: '\u652f\u51fa',
               isSelected: _type == TransactionType.expense,
               selectedColor: AppColors.expenseRed,
               onTap: () => setState(() => _type = TransactionType.expense),
@@ -527,19 +522,3 @@ class _CategoryGridItemState extends State<_CategoryGridItem>
   }
 }
 
-class AnimatedBuilder extends AnimatedWidget {
-  final Widget Function(BuildContext context, Widget? child) builder;
-  final Widget? child;
-
-  const AnimatedBuilder({
-    Key? key,
-    required Animation<double> animation,
-    required this.builder,
-    this.child,
-  }) : super(key: key, listenable: animation);
-
-  @override
-  Widget build(BuildContext context) {
-    return builder(context, child);
-  }
-}
